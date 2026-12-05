@@ -30,6 +30,8 @@ SleepCycle_mDNS_Service = "_sleepcycle_ald._tcp.local."
 
 def publish( devicename, state):
     name = devicename.replace(f".{SleepCycle_mDNS_Service}", "")
+    if devicename.endswith("_sleepcycle_link._tcp.local."):
+        name = "Someone"
     topicname = name.replace(" ", "_")
     state_topic = f"{mqtt_topic}/{topicname}"
 
@@ -69,6 +71,7 @@ class MyListener:
 zeroconf = Zeroconf()
 listener = MyListener()
 browser = ServiceBrowser(zeroconf, SleepCycle_mDNS_Service, listener)
+browser = ServiceBrowser(zeroconf, "_sleepcycle_link._tcp.local.", listener)
 
 while True:
     time.sleep(100)

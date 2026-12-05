@@ -1,3 +1,12 @@
+sleepcycle-mqtt (4.0) testing; urgency=medium
+
+  * support the new _sleepcycle_link._tcp.local name
+    While the new name means we keep finding out that someone is sleeping, the
+    differentiation on who is sleeping gets lost - the new name broadcasts a
+    per sleep session UUID instead of the device name
+
+ -- Andre Klärner <kandre@ak-online.be>  Sat, 05 Dec 2026 16:40:00 +0100
+
 sleepcycle-mqtt (3.0) testing; urgency=medium
 
   * upgrade to paho-mqtt 2.0

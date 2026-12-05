@@ -7,6 +7,10 @@ Sleepcycle offers on iOS the possibility to link with other people. They call th
 PartnerLink works by first publishing the iPhone/iPad's device name under the mdns service `_sleepcycle_ald._tcp.local.`.
 So if your phone is called `Klaernie iPhone`the resulting mdns announcement would be for `Klaernie iPhone._sleepcycle_ald._tcp.local.`
 
+Sadly in recent versions Sleepcycle changed to the new mdns service `_sleepcycle_link._tcp.local.` - the new service preserves your privacy
+(by not broadcasting your device name), but means that you can only ever tell that "someone is sleeping" (at best counting how many sessions are currently active).
+The new name broadcasts a random UUID that is generated at the start of the sleep session.
+
 This script now listens for these announcements, and when they are detected pushes a message with the value `ON` to an mqtt topic,
 and also publishes a Homeassistant compatible autodiscovery entry.
 
